@@ -1,0 +1,3 @@
+USE RetailManagementDB;
+
+CREATE TABLE IF NOT EXISTS Product_Price_Audit(audit_id INT AUTO_INCREMENT PRIMARY KEY,product_id INT,old_price DECIMAL(10,2),new_price DECIMAL(10,2),changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);

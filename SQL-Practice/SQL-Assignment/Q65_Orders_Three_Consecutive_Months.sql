@@ -1,0 +1,3 @@
+USE RetailManagementDB;
+
+WITH CustomerMonths AS (SELECT DISTINCT customer_id,EXTRACT(YEAR_MONTH FROM order_date) AS order_month FROM Orders), MonthGroups AS (SELECT customer_id,order_month, LAG(order_month,1) OVER(PARTITION BY customer_id ORDER BY order_month) AS previous_month,LAG(order_month,2) OVER(PARTITION BY customer_id ORDER BY order_month) AS two_months_before FROM CustomerMonths) SELECT DISTINCT c.customer_id,c.name FROM MonthGroups m JOIN Customers c ON c.customer_id=m.customer_id WHERE PERIOD_DIFF(m.order_month,m.previous_month)=1 AND PERIOD_DIFF(m.previous_month,m.two_months_before)=1;
